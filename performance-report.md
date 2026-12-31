@@ -2,13 +2,13 @@
 
 > Nightly result: **PASS**
 >
-> Generated: 2026-08-06 11:56 UTC
+> Generated: 2026-12-31 18:46 UTC
 >
-> Commit: [`ffebc9b92070b27c45e907064c528d6f8f2ff5c3`](https://github.com/dolthub/doltlite/commit/ffebc9b92070b27c45e907064c528d6f8f2ff5c3)
+> Commit: [`c741ef549a0c986248e405c3eee0625ff3b55613`](https://github.com/dolthub/doltlite/commit/c741ef549a0c986248e405c3eee0625ff3b55613)
 >
-> Runner: ubuntu24 20260720.247.2
+> Runner: ubuntu26 20261214.36.1
 >
-> [GitHub Actions run](https://github.com/dolthub/doltlite/actions/runs/31092764431)
+> [GitHub Actions run](https://github.com/mannyrivera2010/doltlite/actions/runs/53008258001)
 
 This report compares optimized DoltLite against stock SQLite on the same GitHub-hosted runner. Baseline and candidate execution order alternates on each repetition. Reported timings are medians; MAD is the median absolute deviation and describes run-to-run noise.
 
@@ -16,10 +16,10 @@ This report compares optimized DoltLite against stock SQLite on the same GitHub-
 
 | Key shape | Workloads | Samples/workload | Wall time | SQLite median total | DoltLite median total | Ratio | Median paired-ratio MAD | Result |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| int | 69 | 55 | 1h 11m 54s | 9.48s | 11.05s | 1.165× | 1.12% | **PASS** |
-| textpk | 69 | 55 | 1h 34m 6s | 11.38s | 11.95s | 1.050× | 1.51% | **PASS** |
-| blobpk | 69 | 55 | 1h 31m 9s | 10.19s | 11.64s | 1.143× | 1.31% | **PASS** |
-| compositepk | 69 | 55 | 1h 26m 17s | 9.74s | 11.99s | 1.231× | 1.49% | **PASS** |
+| int | 69 | 55 | 45m 26s | 6.24s | 7.49s | 1.200× | 1.09% | **PASS** |
+| textpk | 69 | 55 | 58m 31s | 6.84s | 7.97s | 1.165× | 1.50% | **PASS** |
+| blobpk | 69 | 55 | 56m 48s | 6.75s | 7.92s | 1.174× | 1.52% | **PASS** |
+| compositepk | 69 | 55 | 1h 15m 41s | 8.26s | 9.54s | 1.155× | 1.44% | **PASS** |
 
 The absolute ceiling is 2.5× per ordinary workload and 2.0× for a section average. Durable autocommit writes use 10.0× and 5.0× ceilings respectively.
 
@@ -28,75 +28,75 @@ The absolute ceiling is 2.5× per ordinary workload and 2.0× for a section aver
 
 | Section | Workload | SQLite median | DoltLite median | Ratio | Paired-ratio MAD | Result |
 |---|---|---:|---:|---:|---:|---|
-| mem_reads | `oltp_point_select` | 25.46ms | 28.34ms | 1.113× | 2.16% | PASS |
-| mem_reads | `oltp_range_select` | 10.98ms | 12.11ms | 1.104× | 2.12% | PASS |
-| mem_reads | `oltp_sum_range` | 10.19ms | 11.79ms | 1.157× | 2.66% | PASS |
-| mem_reads | `oltp_order_range` | 2.76ms | 2.95ms | 1.068× | 1.37% | PASS |
-| mem_reads | `oltp_distinct_range` | 3.83ms | 3.93ms | 1.027× | 0.89% | PASS |
-| mem_reads | `oltp_index_scan` | 4.09ms | 5.35ms | 1.307× | 1.94% | PASS |
-| mem_reads | `select_random_points` | 10.37ms | 11.07ms | 1.068× | 1.67% | PASS |
-| mem_reads | `select_random_ranges` | 3.04ms | 4.00ms | 1.319× | 1.32% | PASS |
-| mem_reads | `covering_index_scan` | 4.35ms | 4.16ms | 0.957× | 1.83% | PASS |
-| mem_reads | `groupby_scan` | 32.05ms | 34.40ms | 1.073× | 0.80% | PASS |
-| mem_reads | `index_join` | 5.91ms | 7.85ms | 1.330× | 1.13% | PASS |
-| mem_reads | `index_join_scan` | 3.53ms | 4.83ms | 1.369× | 2.23% | PASS |
-| mem_reads | `types_table_scan` | 1.21s | 1.29s | 1.071× | 1.17% | PASS |
-| mem_reads | `table_scan` | 1.39s | 1.40s | 1.012× | 2.87% | PASS |
-| mem_reads | `oltp_read_only` | 103.49ms | 115.45ms | 1.116× | 0.65% | PASS |
-| mem_writes | `oltp_bulk_insert` | 180.67ms | 241.25ms | 1.335× | 0.76% | PASS |
-| mem_writes | `oltp_insert` | 15.85ms | 28.11ms | 1.774× | 0.92% | PASS |
-| mem_writes | `oltp_update_index` | 51.04ms | 105.42ms | 2.065× | 1.19% | PASS |
-| mem_writes | `oltp_update_non_index` | 34.46ms | 58.27ms | 1.691× | 0.93% | PASS |
-| mem_writes | `oltp_delete_insert` | 44.25ms | 77.72ms | 1.757× | 0.79% | PASS |
-| mem_writes | `oltp_write_only` | 21.77ms | 44.87ms | 2.061× | 1.02% | PASS |
-| mem_writes | `types_delete_insert` | 24.54ms | 39.78ms | 1.621× | 0.66% | PASS |
-| mem_writes | `oltp_read_write` | 64.68ms | 104.18ms | 1.611× | 0.97% | PASS |
-| file_reads | `oltp_point_select` | 106.49ms | 55.94ms | 0.525× | 2.04% | PASS |
-| file_reads | `oltp_range_select` | 18.14ms | 14.77ms | 0.814× | 0.80% | PASS |
-| file_reads | `oltp_sum_range` | 17.40ms | 14.36ms | 0.826× | 1.08% | PASS |
-| file_reads | `oltp_order_range` | 3.46ms | 3.24ms | 0.934× | 1.38% | PASS |
-| file_reads | `oltp_distinct_range` | 4.54ms | 4.22ms | 0.930× | 0.78% | PASS |
-| file_reads | `oltp_index_scan` | 12.25ms | 8.16ms | 0.666× | 0.89% | PASS |
-| file_reads | `select_random_points` | 18.60ms | 14.31ms | 0.769× | 1.30% | PASS |
-| file_reads | `select_random_ranges` | 11.23ms | 6.88ms | 0.613× | 0.68% | PASS |
-| file_reads | `covering_index_scan` | 12.76ms | 7.33ms | 0.574× | 1.04% | PASS |
-| file_reads | `groupby_scan` | 32.56ms | 34.73ms | 1.067× | 0.95% | PASS |
-| file_reads | `index_join` | 10.41ms | 9.95ms | 0.956× | 0.93% | PASS |
-| file_reads | `index_join_scan` | 4.40ms | 5.12ms | 1.163× | 1.28% | PASS |
-| file_reads | `types_table_scan` | 1.10s | 1.26s | 1.137× | 0.54% | PASS |
-| file_reads | `table_scan` | 1.27s | 1.37s | 1.084× | 0.39% | PASS |
-| file_reads | `oltp_read_only` | 223.02ms | 155.82ms | 0.699× | 0.51% | PASS |
-| file_writes | `oltp_bulk_insert` | 194.68ms | 259.37ms | 1.332× | 0.96% | PASS |
-| file_writes | `oltp_insert` | 21.91ms | 36.04ms | 1.645× | 1.54% | PASS |
-| file_writes | `oltp_update_index` | 77.65ms | 130.49ms | 1.681× | 0.92% | PASS |
-| file_writes | `oltp_update_non_index` | 57.35ms | 80.98ms | 1.412× | 1.60% | PASS |
-| file_writes | `oltp_delete_insert` | 65.43ms | 97.61ms | 1.492× | 1.34% | PASS |
-| file_writes | `oltp_write_only` | 42.04ms | 65.52ms | 1.558× | 2.07% | PASS |
-| file_writes | `types_delete_insert` | 39.12ms | 52.88ms | 1.352× | 1.52% | PASS |
-| file_writes | `oltp_read_write` | 85.77ms | 124.12ms | 1.447× | 1.27% | PASS |
-| ac_reads | `oltp_point_select` | 51.69ms | 55.64ms | 1.076× | 1.05% | PASS |
-| ac_reads | `oltp_range_select` | 13.53ms | 14.72ms | 1.088× | 1.19% | PASS |
-| ac_reads | `oltp_sum_range` | 12.51ms | 14.37ms | 1.149× | 1.57% | PASS |
-| ac_reads | `oltp_order_range` | 3.05ms | 3.22ms | 1.055× | 1.20% | PASS |
-| ac_reads | `oltp_distinct_range` | 4.08ms | 4.21ms | 1.032× | 0.78% | PASS |
-| ac_reads | `oltp_index_scan` | 6.87ms | 8.03ms | 1.169× | 1.12% | PASS |
-| ac_reads | `select_random_points` | 13.53ms | 14.15ms | 1.046× | 0.79% | PASS |
-| ac_reads | `select_random_ranges` | 5.87ms | 6.84ms | 1.166× | 0.93% | PASS |
-| ac_reads | `covering_index_scan` | 7.33ms | 7.18ms | 0.980× | 1.02% | PASS |
-| ac_reads | `groupby_scan` | 32.18ms | 34.65ms | 1.077× | 0.66% | PASS |
-| ac_reads | `index_join` | 7.58ms | 9.70ms | 1.279× | 0.91% | PASS |
-| ac_reads | `index_join_scan` | 3.92ms | 5.07ms | 1.292× | 0.99% | PASS |
-| ac_reads | `types_table_scan` | 1.10s | 1.26s | 1.139× | 0.63% | PASS |
-| ac_reads | `table_scan` | 1.25s | 1.37s | 1.092× | 0.46% | PASS |
-| ac_reads | `oltp_read_only` | 142.97ms | 155.34ms | 1.087× | 0.45% | PASS |
-| ac_writes | `oltp_bulk_insert_ac` | 16.50ms | 64.50ms | 3.909× | 3.85% | PASS |
-| ac_writes | `oltp_insert_ac` | 17.57ms | 79.35ms | 4.516× | 5.03% | PASS |
-| ac_writes | `oltp_update_index_ac` | 19.03ms | 94.40ms | 4.960× | 3.46% | PASS |
-| ac_writes | `oltp_update_non_index_ac` | 15.53ms | 71.35ms | 4.594× | 3.30% | PASS |
-| ac_writes | `oltp_delete_insert_ac` | 17.35ms | 85.14ms | 4.907× | 4.79% | PASS |
-| ac_writes | `oltp_write_only_ac` | 17.69ms | 83.80ms | 4.738× | 5.50% | PASS |
-| ac_writes | `types_delete_insert_ac` | 15.62ms | 73.04ms | 4.676× | 5.87% | PASS |
-| ac_writes | `oltp_read_write_ac` | 22.32ms | 90.34ms | 4.048× | 2.25% | PASS |
+| mem_reads | `oltp_point_select` | 16.87ms | 17.93ms | 1.063× | 0.75% | PASS |
+| mem_reads | `oltp_range_select` | 8.11ms | 8.46ms | 1.043× | 0.84% | PASS |
+| mem_reads | `oltp_sum_range` | 7.31ms | 8.17ms | 1.117× | 2.79% | PASS |
+| mem_reads | `oltp_order_range` | 1.98ms | 2.07ms | 1.048× | 1.97% | PASS |
+| mem_reads | `oltp_distinct_range` | 2.66ms | 2.77ms | 1.042× | 1.09% | PASS |
+| mem_reads | `oltp_index_scan` | 2.85ms | 3.49ms | 1.222× | 1.35% | PASS |
+| mem_reads | `select_random_points` | 9.84ms | 9.11ms | 0.926× | 0.97% | PASS |
+| mem_reads | `select_random_ranges` | 2.61ms | 2.63ms | 1.010× | 2.67% | PASS |
+| mem_reads | `covering_index_scan` | 2.58ms | 2.67ms | 1.035× | 0.90% | PASS |
+| mem_reads | `groupby_scan` | 22.16ms | 24.00ms | 1.083× | 0.57% | PASS |
+| mem_reads | `index_join` | 4.37ms | 5.83ms | 1.333× | 1.19% | PASS |
+| mem_reads | `index_join_scan` | 2.38ms | 3.62ms | 1.519× | 3.49% | PASS |
+| mem_reads | `types_table_scan` | 771.90ms | 881.53ms | 1.142× | 0.19% | PASS |
+| mem_reads | `table_scan` | 876.46ms | 981.99ms | 1.120× | 0.62% | PASS |
+| mem_reads | `oltp_read_only` | 72.65ms | 79.68ms | 1.097× | 0.87% | PASS |
+| mem_writes | `oltp_bulk_insert` | 105.39ms | 147.80ms | 1.402× | 0.47% | PASS |
+| mem_writes | `oltp_insert` | 9.63ms | 17.39ms | 1.805× | 0.58% | PASS |
+| mem_writes | `oltp_update_index` | 36.23ms | 73.71ms | 2.034× | 0.56% | PASS |
+| mem_writes | `oltp_update_non_index` | 23.56ms | 40.82ms | 1.733× | 1.00% | PASS |
+| mem_writes | `oltp_delete_insert` | 32.03ms | 53.08ms | 1.657× | 0.76% | PASS |
+| mem_writes | `oltp_write_only` | 15.68ms | 30.50ms | 1.945× | 0.45% | PASS |
+| mem_writes | `types_delete_insert` | 17.10ms | 27.35ms | 1.599× | 0.70% | PASS |
+| mem_writes | `oltp_read_write` | 45.90ms | 72.35ms | 1.576× | 1.04% | PASS |
+| file_reads | `oltp_point_select` | 38.90ms | 25.23ms | 0.649× | 0.80% | PASS |
+| file_reads | `oltp_range_select` | 10.43ms | 9.35ms | 0.896× | 1.03% | PASS |
+| file_reads | `oltp_sum_range` | 9.67ms | 9.11ms | 0.942× | 1.10% | PASS |
+| file_reads | `oltp_order_range` | 2.28ms | 2.22ms | 0.972× | 1.98% | PASS |
+| file_reads | `oltp_distinct_range` | 2.93ms | 2.90ms | 0.990× | 0.97% | PASS |
+| file_reads | `oltp_index_scan` | 5.20ms | 4.44ms | 0.854× | 1.56% | PASS |
+| file_reads | `select_random_points` | 12.45ms | 10.37ms | 0.833× | 1.09% | PASS |
+| file_reads | `select_random_ranges` | 4.74ms | 3.37ms | 0.711× | 1.27% | PASS |
+| file_reads | `covering_index_scan` | 4.78ms | 3.37ms | 0.704× | 0.62% | PASS |
+| file_reads | `groupby_scan` | 22.95ms | 24.01ms | 1.047× | 0.75% | PASS |
+| file_reads | `index_join` | 5.72ms | 6.36ms | 1.111× | 0.93% | PASS |
+| file_reads | `index_join_scan` | 2.80ms | 3.85ms | 1.378× | 1.25% | PASS |
+| file_reads | `types_table_scan` | 775.15ms | 894.74ms | 1.154× | 0.29% | PASS |
+| file_reads | `table_scan` | 879.27ms | 974.65ms | 1.108× | 0.65% | PASS |
+| file_reads | `oltp_read_only` | 102.87ms | 89.31ms | 0.868× | 0.99% | PASS |
+| file_writes | `oltp_bulk_insert` | 112.53ms | 158.39ms | 1.408× | 0.80% | PASS |
+| file_writes | `oltp_insert` | 12.86ms | 20.45ms | 1.590× | 1.56% | PASS |
+| file_writes | `oltp_update_index` | 48.65ms | 87.56ms | 1.800× | 1.48% | PASS |
+| file_writes | `oltp_update_non_index` | 34.69ms | 53.95ms | 1.555× | 1.19% | PASS |
+| file_writes | `oltp_delete_insert` | 42.64ms | 67.89ms | 1.592× | 1.39% | PASS |
+| file_writes | `oltp_write_only` | 26.62ms | 39.78ms | 1.495× | 0.85% | PASS |
+| file_writes | `types_delete_insert` | 25.08ms | 32.32ms | 1.289× | 1.73% | PASS |
+| file_writes | `oltp_read_write` | 56.87ms | 80.40ms | 1.414× | 1.12% | PASS |
+| ac_reads | `oltp_point_select` | 23.62ms | 24.69ms | 1.046× | 0.82% | PASS |
+| ac_reads | `oltp_range_select` | 8.97ms | 9.30ms | 1.037× | 1.37% | PASS |
+| ac_reads | `oltp_sum_range` | 8.39ms | 9.16ms | 1.092× | 1.29% | PASS |
+| ac_reads | `oltp_order_range` | 2.17ms | 2.23ms | 1.024× | 1.28% | PASS |
+| ac_reads | `oltp_distinct_range` | 2.82ms | 2.90ms | 1.031× | 0.82% | PASS |
+| ac_reads | `oltp_index_scan` | 3.78ms | 4.32ms | 1.143× | 1.76% | PASS |
+| ac_reads | `select_random_points` | 10.81ms | 10.02ms | 0.927× | 1.13% | PASS |
+| ac_reads | `select_random_ranges` | 3.26ms | 3.26ms | 0.998× | 1.73% | PASS |
+| ac_reads | `covering_index_scan` | 3.35ms | 3.35ms | 0.999× | 1.31% | PASS |
+| ac_reads | `groupby_scan` | 22.82ms | 24.04ms | 1.054× | 0.79% | PASS |
+| ac_reads | `index_join` | 5.05ms | 6.38ms | 1.263× | 1.21% | PASS |
+| ac_reads | `index_join_scan` | 2.73ms | 3.89ms | 1.422× | 2.39% | PASS |
+| ac_reads | `types_table_scan` | 776.06ms | 896.62ms | 1.155× | 0.19% | PASS |
+| ac_reads | `table_scan` | 876.86ms | 974.77ms | 1.112× | 0.59% | PASS |
+| ac_reads | `oltp_read_only` | 79.87ms | 88.45ms | 1.107× | 0.76% | PASS |
+| ac_writes | `oltp_bulk_insert_ac` | 8.49ms | 30.18ms | 3.555× | 8.09% | PASS |
+| ac_writes | `oltp_insert_ac` | 9.76ms | 39.94ms | 4.091× | 6.12% | PASS |
+| ac_writes | `oltp_update_index_ac` | 10.39ms | 47.44ms | 4.566× | 3.80% | PASS |
+| ac_writes | `oltp_update_non_index_ac` | 8.73ms | 35.86ms | 4.108× | 5.14% | PASS |
+| ac_writes | `oltp_delete_insert_ac` | 9.48ms | 43.27ms | 4.565× | 3.88% | PASS |
+| ac_writes | `oltp_write_only_ac` | 9.57ms | 42.20ms | 4.408× | 3.04% | PASS |
+| ac_writes | `types_delete_insert_ac` | 8.52ms | 36.49ms | 4.286× | 3.80% | PASS |
+| ac_writes | `oltp_read_write_ac` | 12.12ms | 47.36ms | 3.908× | 3.37% | PASS |
 
 </details>
 
@@ -105,75 +105,75 @@ The absolute ceiling is 2.5× per ordinary workload and 2.0× for a section aver
 
 | Section | Workload | SQLite median | DoltLite median | Ratio | Paired-ratio MAD | Result |
 |---|---|---:|---:|---:|---:|---|
-| mem_reads | `oltp_point_select` | 30.23ms | 35.22ms | 1.165× | 0.95% | PASS |
-| mem_reads | `oltp_range_select` | 14.34ms | 13.66ms | 0.952× | 1.67% | PASS |
-| mem_reads | `oltp_sum_range` | 12.88ms | 13.38ms | 1.038× | 1.51% | PASS |
-| mem_reads | `oltp_order_range` | 3.23ms | 3.18ms | 0.985× | 1.54% | PASS |
-| mem_reads | `oltp_distinct_range` | 4.29ms | 4.20ms | 0.978× | 0.85% | PASS |
-| mem_reads | `oltp_index_scan` | 4.67ms | 6.05ms | 1.294× | 1.93% | PASS |
-| mem_reads | `select_random_points` | 18.17ms | 20.39ms | 1.122× | 1.45% | PASS |
-| mem_reads | `select_random_ranges` | 4.24ms | 5.31ms | 1.252× | 1.40% | PASS |
-| mem_reads | `covering_index_scan` | 4.88ms | 4.53ms | 0.928× | 2.24% | PASS |
-| mem_reads | `groupby_scan` | 34.16ms | 35.56ms | 1.041× | 0.62% | PASS |
-| mem_reads | `index_join` | 7.13ms | 8.85ms | 1.241× | 1.89% | PASS |
-| mem_reads | `index_join_scan` | 4.93ms | 5.66ms | 1.148× | 1.91% | PASS |
-| mem_reads | `types_table_scan` | 1.30s | 1.29s | 0.997× | 6.42% | PASS |
-| mem_reads | `table_scan` | 1.46s | 1.38s | 0.944× | 2.62% | PASS |
-| mem_reads | `oltp_read_only` | 121.89ms | 129.71ms | 1.064× | 0.76% | PASS |
-| mem_writes | `oltp_bulk_insert` | 232.39ms | 340.90ms | 1.467× | 0.73% | PASS |
-| mem_writes | `oltp_insert` | 22.58ms | 39.81ms | 1.763× | 1.28% | PASS |
-| mem_writes | `oltp_update_index` | 75.81ms | 140.59ms | 1.854× | 1.03% | PASS |
-| mem_writes | `oltp_update_non_index` | 53.01ms | 92.60ms | 1.747× | 1.13% | PASS |
-| mem_writes | `oltp_delete_insert` | 55.75ms | 110.94ms | 1.990× | 1.33% | PASS |
-| mem_writes | `oltp_write_only` | 31.84ms | 66.67ms | 2.094× | 1.07% | PASS |
-| mem_writes | `types_delete_insert` | 34.38ms | 56.07ms | 1.631× | 0.88% | PASS |
-| mem_writes | `oltp_read_write` | 87.17ms | 137.25ms | 1.575× | 0.80% | PASS |
-| file_reads | `oltp_point_select` | 114.68ms | 64.21ms | 0.560× | 1.00% | PASS |
-| file_reads | `oltp_range_select` | 22.90ms | 16.73ms | 0.730× | 1.96% | PASS |
-| file_reads | `oltp_sum_range` | 21.02ms | 16.46ms | 0.783× | 1.65% | PASS |
-| file_reads | `oltp_order_range` | 4.00ms | 3.52ms | 0.879× | 1.81% | PASS |
-| file_reads | `oltp_distinct_range` | 5.08ms | 4.53ms | 0.890× | 1.09% | PASS |
-| file_reads | `oltp_index_scan` | 13.10ms | 9.14ms | 0.698× | 1.13% | PASS |
-| file_reads | `select_random_points` | 26.51ms | 23.24ms | 0.877× | 0.88% | PASS |
-| file_reads | `select_random_ranges` | 12.46ms | 8.26ms | 0.663× | 1.27% | PASS |
-| file_reads | `covering_index_scan` | 13.89ms | 7.75ms | 0.558× | 0.86% | PASS |
-| file_reads | `groupby_scan` | 34.89ms | 35.92ms | 1.029× | 0.84% | PASS |
-| file_reads | `index_join` | 12.05ms | 11.38ms | 0.945× | 1.94% | PASS |
-| file_reads | `index_join_scan` | 5.99ms | 6.31ms | 1.055× | 1.88% | PASS |
-| file_reads | `types_table_scan` | 1.36s | 1.29s | 0.948× | 4.17% | PASS |
-| file_reads | `table_scan` | 1.53s | 1.39s | 0.904× | 5.06% | PASS |
-| file_reads | `oltp_read_only` | 246.82ms | 173.02ms | 0.701× | 0.62% | PASS |
-| file_writes | `oltp_bulk_insert` | 254.54ms | 373.68ms | 1.468× | 0.81% | PASS |
-| file_writes | `oltp_insert` | 48.05ms | 52.59ms | 1.094× | 19.85% | PASS |
-| file_writes | `oltp_update_index` | 116.33ms | 174.72ms | 1.502× | 1.14% | PASS |
-| file_writes | `oltp_update_non_index` | 106.83ms | 117.35ms | 1.098× | 13.64% | PASS |
-| file_writes | `oltp_delete_insert` | 92.60ms | 139.33ms | 1.505× | 1.59% | PASS |
-| file_writes | `oltp_write_only` | 81.99ms | 90.59ms | 1.105× | 13.81% | PASS |
-| file_writes | `types_delete_insert` | 56.70ms | 76.69ms | 1.352× | 2.07% | PASS |
-| file_writes | `oltp_read_write` | 138.56ms | 163.41ms | 1.179× | 5.71% | PASS |
-| ac_reads | `oltp_point_select` | 58.66ms | 64.47ms | 1.099× | 1.37% | PASS |
-| ac_reads | `oltp_range_select` | 18.11ms | 16.77ms | 0.926× | 1.16% | PASS |
-| ac_reads | `oltp_sum_range` | 16.59ms | 16.65ms | 1.004× | 1.26% | PASS |
-| ac_reads | `oltp_order_range` | 3.83ms | 3.57ms | 0.933× | 1.00% | PASS |
-| ac_reads | `oltp_distinct_range` | 4.84ms | 4.58ms | 0.946× | 0.86% | PASS |
-| ac_reads | `oltp_index_scan` | 8.26ms | 9.27ms | 1.122× | 0.88% | PASS |
-| ac_reads | `select_random_points` | 22.33ms | 23.74ms | 1.063× | 1.02% | PASS |
-| ac_reads | `select_random_ranges` | 7.53ms | 8.32ms | 1.106× | 0.91% | PASS |
-| ac_reads | `covering_index_scan` | 9.44ms | 7.87ms | 0.834× | 1.20% | PASS |
-| ac_reads | `groupby_scan` | 35.75ms | 36.54ms | 1.022× | 0.94% | PASS |
-| ac_reads | `index_join` | 10.36ms | 11.98ms | 1.157× | 1.89% | PASS |
-| ac_reads | `index_join_scan` | 5.76ms | 6.69ms | 1.161× | 1.94% | PASS |
-| ac_reads | `types_table_scan` | 1.35s | 1.29s | 0.959× | 4.20% | PASS |
-| ac_reads | `table_scan` | 1.57s | 1.39s | 0.890× | 4.34% | PASS |
-| ac_reads | `oltp_read_only` | 173.56ms | 176.59ms | 1.017× | 1.80% | PASS |
-| ac_writes | `oltp_bulk_insert_ac` | 16.95ms | 66.86ms | 3.943× | 4.21% | PASS |
-| ac_writes | `oltp_insert_ac` | 20.80ms | 85.72ms | 4.121× | 5.85% | PASS |
-| ac_writes | `oltp_update_index_ac` | 23.40ms | 104.24ms | 4.454× | 7.27% | PASS |
-| ac_writes | `oltp_update_non_index_ac` | 17.91ms | 80.26ms | 4.482× | 5.56% | PASS |
-| ac_writes | `oltp_delete_insert_ac` | 19.93ms | 91.99ms | 4.616× | 6.79% | PASS |
-| ac_writes | `oltp_write_only_ac` | 20.36ms | 91.51ms | 4.496× | 6.65% | PASS |
-| ac_writes | `types_delete_insert_ac` | 17.82ms | 81.55ms | 4.575× | 6.01% | PASS |
-| ac_writes | `oltp_read_write_ac` | 27.15ms | 100.55ms | 3.704× | 5.28% | PASS |
+| mem_reads | `oltp_point_select` | 21.03ms | 24.98ms | 1.188× | 1.03% | PASS |
+| mem_reads | `oltp_range_select` | 11.08ms | 10.39ms | 0.938× | 2.02% | PASS |
+| mem_reads | `oltp_sum_range` | 11.11ms | 10.12ms | 0.910× | 1.44% | PASS |
+| mem_reads | `oltp_order_range` | 2.36ms | 2.38ms | 1.008× | 1.25% | PASS |
+| mem_reads | `oltp_distinct_range` | 3.00ms | 3.04ms | 1.014× | 1.50% | PASS |
+| mem_reads | `oltp_index_scan` | 3.46ms | 4.71ms | 1.363× | 1.19% | PASS |
+| mem_reads | `select_random_points` | 14.94ms | 17.41ms | 1.166× | 1.09% | PASS |
+| mem_reads | `select_random_ranges` | 3.02ms | 3.85ms | 1.273× | 1.18% | PASS |
+| mem_reads | `covering_index_scan` | 3.06ms | 3.33ms | 1.088× | 1.25% | PASS |
+| mem_reads | `groupby_scan` | 23.82ms | 24.81ms | 1.042× | 0.52% | PASS |
+| mem_reads | `index_join` | 5.64ms | 7.17ms | 1.272× | 1.85% | PASS |
+| mem_reads | `index_join_scan` | 4.05ms | 4.84ms | 1.196× | 1.96% | PASS |
+| mem_reads | `types_table_scan` | 823.47ms | 887.29ms | 1.078× | 0.79% | PASS |
+| mem_reads | `table_scan` | 953.24ms | 978.26ms | 1.026× | 1.26% | PASS |
+| mem_reads | `oltp_read_only` | 83.00ms | 91.08ms | 1.097× | 1.03% | PASS |
+| mem_writes | `oltp_bulk_insert` | 135.00ms | 207.05ms | 1.534× | 0.39% | PASS |
+| mem_writes | `oltp_insert` | 14.42ms | 24.78ms | 1.718× | 0.74% | PASS |
+| mem_writes | `oltp_update_index` | 48.78ms | 90.34ms | 1.852× | 1.46% | PASS |
+| mem_writes | `oltp_update_non_index` | 30.82ms | 57.38ms | 1.862× | 2.69% | PASS |
+| mem_writes | `oltp_delete_insert` | 34.95ms | 69.77ms | 1.996× | 1.12% | PASS |
+| mem_writes | `oltp_write_only` | 20.04ms | 42.08ms | 2.100× | 0.81% | PASS |
+| mem_writes | `types_delete_insert` | 21.50ms | 37.51ms | 1.745× | 0.91% | PASS |
+| mem_writes | `oltp_read_write` | 57.54ms | 93.77ms | 1.630× | 0.86% | PASS |
+| file_reads | `oltp_point_select` | 41.62ms | 30.85ms | 0.741× | 0.83% | PASS |
+| file_reads | `oltp_range_select` | 12.49ms | 10.76ms | 0.861× | 1.58% | PASS |
+| file_reads | `oltp_sum_range` | 12.12ms | 10.40ms | 0.858× | 2.24% | PASS |
+| file_reads | `oltp_order_range` | 2.54ms | 2.38ms | 0.937× | 2.34% | PASS |
+| file_reads | `oltp_distinct_range` | 3.07ms | 2.98ms | 0.969× | 2.06% | PASS |
+| file_reads | `oltp_index_scan` | 5.43ms | 4.84ms | 0.892× | 1.87% | PASS |
+| file_reads | `select_random_points` | 16.22ms | 16.85ms | 1.039× | 1.98% | PASS |
+| file_reads | `select_random_ranges` | 5.01ms | 4.22ms | 0.842× | 1.18% | PASS |
+| file_reads | `covering_index_scan` | 5.28ms | 3.86ms | 0.731× | 1.74% | PASS |
+| file_reads | `groupby_scan` | 23.84ms | 24.83ms | 1.041× | 0.68% | PASS |
+| file_reads | `index_join` | 6.98ms | 8.34ms | 1.194× | 3.11% | PASS |
+| file_reads | `index_join_scan` | 4.44ms | 5.21ms | 1.175× | 3.51% | PASS |
+| file_reads | `types_table_scan` | 822.02ms | 902.35ms | 1.098× | 1.51% | PASS |
+| file_reads | `table_scan` | 905.52ms | 975.71ms | 1.078× | 1.72% | PASS |
+| file_reads | `oltp_read_only` | 110.90ms | 98.19ms | 0.885× | 0.96% | PASS |
+| file_writes | `oltp_bulk_insert` | 145.17ms | 223.57ms | 1.540× | 0.85% | PASS |
+| file_writes | `oltp_insert` | 21.95ms | 31.87ms | 1.451× | 1.26% | PASS |
+| file_writes | `oltp_update_index` | 67.48ms | 109.47ms | 1.622× | 1.30% | PASS |
+| file_writes | `oltp_update_non_index` | 47.73ms | 72.72ms | 1.524× | 1.66% | PASS |
+| file_writes | `oltp_delete_insert` | 51.63ms | 84.11ms | 1.629× | 1.08% | PASS |
+| file_writes | `oltp_write_only` | 34.32ms | 54.09ms | 1.576× | 1.34% | PASS |
+| file_writes | `types_delete_insert` | 31.99ms | 45.89ms | 1.435× | 1.72% | PASS |
+| file_writes | `oltp_read_write` | 73.43ms | 105.73ms | 1.440× | 1.26% | PASS |
+| ac_reads | `oltp_point_select` | 26.81ms | 31.03ms | 1.157× | 1.26% | PASS |
+| ac_reads | `oltp_range_select` | 11.57ms | 10.93ms | 0.944× | 1.40% | PASS |
+| ac_reads | `oltp_sum_range` | 11.41ms | 10.65ms | 0.933× | 1.50% | PASS |
+| ac_reads | `oltp_order_range` | 2.38ms | 2.35ms | 0.985× | 1.65% | PASS |
+| ac_reads | `oltp_distinct_range` | 2.99ms | 2.99ms | 0.999× | 1.40% | PASS |
+| ac_reads | `oltp_index_scan` | 4.05ms | 4.92ms | 1.214× | 1.75% | PASS |
+| ac_reads | `select_random_points` | 15.30ms | 17.43ms | 1.139× | 1.86% | PASS |
+| ac_reads | `select_random_ranges` | 3.78ms | 4.28ms | 1.132× | 2.53% | PASS |
+| ac_reads | `covering_index_scan` | 4.01ms | 3.85ms | 0.960× | 2.84% | PASS |
+| ac_reads | `groupby_scan` | 23.63ms | 24.74ms | 1.047× | 0.52% | PASS |
+| ac_reads | `index_join` | 6.37ms | 7.85ms | 1.232× | 3.53% | PASS |
+| ac_reads | `index_join_scan` | 4.49ms | 5.04ms | 1.121× | 2.49% | PASS |
+| ac_reads | `types_table_scan` | 819.73ms | 897.00ms | 1.094× | 1.24% | PASS |
+| ac_reads | `table_scan` | 947.06ms | 976.50ms | 1.031× | 4.01% | PASS |
+| ac_reads | `oltp_read_only` | 92.55ms | 100.22ms | 1.083× | 1.28% | PASS |
+| ac_writes | `oltp_bulk_insert_ac` | 8.83ms | 29.57ms | 3.348× | 4.42% | PASS |
+| ac_writes | `oltp_insert_ac` | 11.51ms | 44.23ms | 3.843× | 9.09% | PASS |
+| ac_writes | `oltp_update_index_ac` | 14.09ms | 57.78ms | 4.100× | 10.69% | PASS |
+| ac_writes | `oltp_update_non_index_ac` | 9.04ms | 37.89ms | 4.192× | 8.35% | PASS |
+| ac_writes | `oltp_delete_insert_ac` | 9.99ms | 44.56ms | 4.462× | 5.17% | PASS |
+| ac_writes | `oltp_write_only_ac` | 10.22ms | 43.09ms | 4.216× | 5.10% | PASS |
+| ac_writes | `types_delete_insert_ac` | 8.67ms | 37.97ms | 4.381× | 8.36% | PASS |
+| ac_writes | `oltp_read_write_ac` | 12.92ms | 47.72ms | 3.694× | 4.26% | PASS |
 
 </details>
 
@@ -182,75 +182,75 @@ The absolute ceiling is 2.5× per ordinary workload and 2.0× for a section aver
 
 | Section | Workload | SQLite median | DoltLite median | Ratio | Paired-ratio MAD | Result |
 |---|---|---:|---:|---:|---:|---|
-| mem_reads | `oltp_point_select` | 31.48ms | 35.57ms | 1.130× | 1.64% | PASS |
-| mem_reads | `oltp_range_select` | 14.37ms | 13.90ms | 0.967× | 2.13% | PASS |
-| mem_reads | `oltp_sum_range` | 12.31ms | 13.23ms | 1.075× | 1.46% | PASS |
-| mem_reads | `oltp_order_range` | 3.15ms | 3.20ms | 1.013× | 1.28% | PASS |
-| mem_reads | `oltp_distinct_range` | 4.21ms | 4.19ms | 0.996× | 0.64% | PASS |
-| mem_reads | `oltp_index_scan` | 4.67ms | 5.89ms | 1.262× | 1.63% | PASS |
-| mem_reads | `select_random_points` | 18.72ms | 20.66ms | 1.104× | 1.77% | PASS |
-| mem_reads | `select_random_ranges` | 4.59ms | 5.45ms | 1.187× | 1.19% | PASS |
-| mem_reads | `covering_index_scan` | 5.12ms | 4.97ms | 0.971× | 3.79% | PASS |
-| mem_reads | `groupby_scan` | 35.18ms | 36.04ms | 1.025× | 0.76% | PASS |
-| mem_reads | `index_join` | 7.54ms | 10.44ms | 1.384× | 2.27% | PASS |
-| mem_reads | `index_join_scan` | 4.75ms | 6.42ms | 1.349× | 2.89% | PASS |
-| mem_reads | `types_table_scan` | 1.12s | 1.23s | 1.098× | 0.45% | PASS |
-| mem_reads | `table_scan` | 1.30s | 1.35s | 1.035× | 0.29% | PASS |
-| mem_reads | `oltp_read_only` | 120.29ms | 129.30ms | 1.075× | 1.25% | PASS |
-| mem_writes | `oltp_bulk_insert` | 237.74ms | 334.83ms | 1.408× | 0.63% | PASS |
-| mem_writes | `oltp_insert` | 20.58ms | 39.31ms | 1.910× | 0.78% | PASS |
-| mem_writes | `oltp_update_index` | 70.23ms | 132.67ms | 1.889× | 0.72% | PASS |
-| mem_writes | `oltp_update_non_index` | 49.85ms | 85.97ms | 1.724× | 0.83% | PASS |
-| mem_writes | `oltp_delete_insert` | 50.35ms | 105.13ms | 2.088× | 0.76% | PASS |
-| mem_writes | `oltp_write_only` | 28.96ms | 64.06ms | 2.212× | 0.73% | PASS |
-| mem_writes | `types_delete_insert` | 33.20ms | 54.62ms | 1.645× | 0.94% | PASS |
-| mem_writes | `oltp_read_write` | 87.61ms | 138.44ms | 1.580× | 1.20% | PASS |
-| file_reads | `oltp_point_select` | 115.42ms | 64.06ms | 0.555× | 1.27% | PASS |
-| file_reads | `oltp_range_select` | 22.86ms | 16.86ms | 0.737× | 1.72% | PASS |
-| file_reads | `oltp_sum_range` | 21.60ms | 16.44ms | 0.761× | 1.70% | PASS |
-| file_reads | `oltp_order_range` | 4.00ms | 3.57ms | 0.891× | 3.25% | PASS |
-| file_reads | `oltp_distinct_range` | 5.09ms | 4.56ms | 0.896× | 1.43% | PASS |
-| file_reads | `oltp_index_scan` | 13.23ms | 9.19ms | 0.694× | 1.31% | PASS |
-| file_reads | `select_random_points` | 26.50ms | 23.39ms | 0.882× | 2.48% | PASS |
-| file_reads | `select_random_ranges` | 12.51ms | 8.28ms | 0.662× | 1.45% | PASS |
-| file_reads | `covering_index_scan` | 13.18ms | 7.74ms | 0.587× | 1.66% | PASS |
-| file_reads | `groupby_scan` | 34.54ms | 35.84ms | 1.038× | 0.94% | PASS |
-| file_reads | `index_join` | 11.66ms | 11.47ms | 0.984× | 1.36% | PASS |
-| file_reads | `index_join_scan` | 5.48ms | 6.40ms | 1.168× | 1.93% | PASS |
-| file_reads | `types_table_scan` | 1.13s | 1.23s | 1.093× | 0.60% | PASS |
-| file_reads | `table_scan` | 1.30s | 1.35s | 1.034× | 0.43% | PASS |
-| file_reads | `oltp_read_only` | 240.80ms | 169.57ms | 0.704× | 0.57% | PASS |
-| file_writes | `oltp_bulk_insert` | 260.43ms | 360.33ms | 1.384× | 0.99% | PASS |
-| file_writes | `oltp_insert` | 30.91ms | 52.02ms | 1.683× | 1.55% | PASS |
-| file_writes | `oltp_update_index` | 104.62ms | 167.09ms | 1.597× | 0.82% | PASS |
-| file_writes | `oltp_update_non_index` | 81.52ms | 112.75ms | 1.383× | 1.58% | PASS |
-| file_writes | `oltp_delete_insert` | 86.18ms | 138.53ms | 1.607× | 1.59% | PASS |
-| file_writes | `oltp_write_only` | 57.54ms | 90.29ms | 1.569× | 1.82% | PASS |
-| file_writes | `types_delete_insert` | 53.81ms | 74.94ms | 1.393× | 1.22% | PASS |
-| file_writes | `oltp_read_write` | 121.48ms | 165.53ms | 1.363× | 1.05% | PASS |
-| ac_reads | `oltp_point_select` | 60.69ms | 65.49ms | 1.079× | 1.06% | PASS |
-| ac_reads | `oltp_range_select` | 18.59ms | 17.02ms | 0.916× | 1.00% | PASS |
-| ac_reads | `oltp_sum_range` | 16.84ms | 16.68ms | 0.990× | 1.15% | PASS |
-| ac_reads | `oltp_order_range` | 3.73ms | 3.58ms | 0.960× | 0.90% | PASS |
-| ac_reads | `oltp_distinct_range` | 4.72ms | 4.56ms | 0.965× | 0.62% | PASS |
-| ac_reads | `oltp_index_scan` | 8.17ms | 9.27ms | 1.134× | 1.03% | PASS |
-| ac_reads | `select_random_points` | 22.16ms | 23.57ms | 1.064× | 1.77% | PASS |
-| ac_reads | `select_random_ranges` | 7.54ms | 8.30ms | 1.101× | 0.92% | PASS |
-| ac_reads | `covering_index_scan` | 8.66ms | 7.79ms | 0.899× | 0.93% | PASS |
-| ac_reads | `groupby_scan` | 34.96ms | 36.09ms | 1.032× | 0.80% | PASS |
-| ac_reads | `index_join` | 9.65ms | 11.71ms | 1.213× | 1.68% | PASS |
-| ac_reads | `index_join_scan` | 5.18ms | 6.54ms | 1.262× | 2.31% | PASS |
-| ac_reads | `types_table_scan` | 1.19s | 1.26s | 1.059× | 2.05% | PASS |
-| ac_reads | `table_scan` | 1.46s | 1.39s | 0.956× | 2.62% | PASS |
-| ac_reads | `oltp_read_only` | 168.70ms | 173.19ms | 1.027× | 1.22% | PASS |
-| ac_writes | `oltp_bulk_insert_ac` | 16.47ms | 63.51ms | 3.856× | 3.80% | PASS |
-| ac_writes | `oltp_insert_ac` | 18.44ms | 85.48ms | 4.636× | 4.50% | PASS |
-| ac_writes | `oltp_update_index_ac` | 20.80ms | 96.89ms | 4.657× | 4.58% | PASS |
-| ac_writes | `oltp_update_non_index_ac` | 16.30ms | 75.14ms | 4.610× | 4.95% | PASS |
-| ac_writes | `oltp_delete_insert_ac` | 17.88ms | 87.09ms | 4.871× | 4.67% | PASS |
-| ac_writes | `oltp_write_only_ac` | 18.46ms | 85.92ms | 4.654× | 4.46% | PASS |
-| ac_writes | `types_delete_insert_ac` | 15.48ms | 77.72ms | 5.019× | 4.15% | PASS |
-| ac_writes | `oltp_read_write_ac` | 25.40ms | 94.44ms | 3.718× | 4.33% | PASS |
+| mem_reads | `oltp_point_select` | 20.06ms | 23.83ms | 1.188× | 0.97% | PASS |
+| mem_reads | `oltp_range_select` | 10.05ms | 9.76ms | 0.971× | 1.87% | PASS |
+| mem_reads | `oltp_sum_range` | 10.01ms | 9.53ms | 0.952× | 1.66% | PASS |
+| mem_reads | `oltp_order_range` | 2.16ms | 2.22ms | 1.030× | 2.84% | PASS |
+| mem_reads | `oltp_distinct_range` | 2.87ms | 2.94ms | 1.025× | 1.50% | PASS |
+| mem_reads | `oltp_index_scan` | 3.34ms | 4.52ms | 1.355× | 1.24% | PASS |
+| mem_reads | `select_random_points` | 14.45ms | 16.88ms | 1.168× | 0.88% | PASS |
+| mem_reads | `select_random_ranges` | 2.94ms | 3.79ms | 1.290× | 0.99% | PASS |
+| mem_reads | `covering_index_scan` | 2.81ms | 3.16ms | 1.124× | 1.04% | PASS |
+| mem_reads | `groupby_scan` | 23.30ms | 24.58ms | 1.055× | 0.40% | PASS |
+| mem_reads | `index_join` | 5.41ms | 7.52ms | 1.390× | 3.21% | PASS |
+| mem_reads | `index_join_scan` | 3.46ms | 4.98ms | 1.439× | 1.94% | PASS |
+| mem_reads | `types_table_scan` | 799.79ms | 882.35ms | 1.103× | 1.28% | PASS |
+| mem_reads | `table_scan` | 940.40ms | 973.74ms | 1.035× | 1.06% | PASS |
+| mem_reads | `oltp_read_only` | 85.41ms | 93.83ms | 1.099× | 1.11% | PASS |
+| mem_writes | `oltp_bulk_insert` | 137.42ms | 206.90ms | 1.506× | 0.40% | PASS |
+| mem_writes | `oltp_insert` | 13.05ms | 25.93ms | 1.987× | 0.72% | PASS |
+| mem_writes | `oltp_update_index` | 49.18ms | 96.35ms | 1.959× | 0.92% | PASS |
+| mem_writes | `oltp_update_non_index` | 32.88ms | 59.66ms | 1.815× | 1.05% | PASS |
+| mem_writes | `oltp_delete_insert` | 33.65ms | 70.83ms | 2.105× | 0.75% | PASS |
+| mem_writes | `oltp_write_only` | 19.39ms | 43.48ms | 2.243× | 1.07% | PASS |
+| mem_writes | `types_delete_insert` | 21.11ms | 38.05ms | 1.802× | 0.83% | PASS |
+| mem_writes | `oltp_read_write` | 57.58ms | 96.08ms | 1.669× | 1.22% | PASS |
+| file_reads | `oltp_point_select` | 41.67ms | 31.25ms | 0.750× | 0.77% | PASS |
+| file_reads | `oltp_range_select` | 12.28ms | 10.73ms | 0.873× | 0.90% | PASS |
+| file_reads | `oltp_sum_range` | 12.50ms | 10.56ms | 0.845× | 1.10% | PASS |
+| file_reads | `oltp_order_range` | 2.50ms | 2.40ms | 0.959× | 2.62% | PASS |
+| file_reads | `oltp_distinct_range` | 3.17ms | 3.07ms | 0.967× | 1.88% | PASS |
+| file_reads | `oltp_index_scan` | 5.59ms | 5.35ms | 0.957× | 1.88% | PASS |
+| file_reads | `select_random_points` | 16.77ms | 17.75ms | 1.058× | 1.40% | PASS |
+| file_reads | `select_random_ranges` | 5.03ms | 4.34ms | 0.863× | 1.68% | PASS |
+| file_reads | `covering_index_scan` | 5.02ms | 3.79ms | 0.755× | 1.72% | PASS |
+| file_reads | `groupby_scan` | 23.24ms | 24.59ms | 1.058× | 0.51% | PASS |
+| file_reads | `index_join` | 6.63ms | 7.61ms | 1.148× | 1.78% | PASS |
+| file_reads | `index_join_scan` | 3.72ms | 5.05ms | 1.358× | 2.49% | PASS |
+| file_reads | `types_table_scan` | 813.20ms | 895.24ms | 1.101× | 0.87% | PASS |
+| file_reads | `table_scan` | 935.39ms | 978.05ms | 1.046× | 2.93% | PASS |
+| file_reads | `oltp_read_only` | 110.56ms | 98.56ms | 0.891× | 1.17% | PASS |
+| file_writes | `oltp_bulk_insert` | 146.20ms | 220.27ms | 1.507× | 0.91% | PASS |
+| file_writes | `oltp_insert` | 18.21ms | 32.52ms | 1.786× | 1.32% | PASS |
+| file_writes | `oltp_update_index` | 62.85ms | 108.30ms | 1.723× | 1.44% | PASS |
+| file_writes | `oltp_update_non_index` | 44.86ms | 69.52ms | 1.550× | 1.97% | PASS |
+| file_writes | `oltp_delete_insert` | 47.29ms | 84.08ms | 1.778× | 1.52% | PASS |
+| file_writes | `oltp_write_only` | 30.56ms | 53.41ms | 1.748× | 1.53% | PASS |
+| file_writes | `types_delete_insert` | 29.83ms | 44.16ms | 1.481× | 2.25% | PASS |
+| file_writes | `oltp_read_write` | 66.86ms | 101.27ms | 1.515× | 1.57% | PASS |
+| ac_reads | `oltp_point_select` | 26.43ms | 30.25ms | 1.145× | 0.89% | PASS |
+| ac_reads | `oltp_range_select` | 10.51ms | 10.40ms | 0.990× | 2.27% | PASS |
+| ac_reads | `oltp_sum_range` | 9.84ms | 9.98ms | 1.014× | 3.24% | PASS |
+| ac_reads | `oltp_order_range` | 2.26ms | 2.27ms | 1.002× | 2.01% | PASS |
+| ac_reads | `oltp_distinct_range` | 2.81ms | 2.93ms | 1.045× | 2.59% | PASS |
+| ac_reads | `oltp_index_scan` | 3.80ms | 4.62ms | 1.214× | 1.69% | PASS |
+| ac_reads | `select_random_points` | 14.25ms | 16.36ms | 1.148× | 2.03% | PASS |
+| ac_reads | `select_random_ranges` | 3.49ms | 4.14ms | 1.185× | 1.95% | PASS |
+| ac_reads | `covering_index_scan` | 3.54ms | 3.49ms | 0.985× | 1.13% | PASS |
+| ac_reads | `groupby_scan` | 22.63ms | 24.21ms | 1.070× | 0.48% | PASS |
+| ac_reads | `index_join` | 5.58ms | 7.04ms | 1.262× | 1.72% | PASS |
+| ac_reads | `index_join_scan` | 2.94ms | 4.37ms | 1.487× | 6.44% | PASS |
+| ac_reads | `types_table_scan` | 803.97ms | 888.04ms | 1.105× | 0.77% | PASS |
+| ac_reads | `table_scan` | 932.29ms | 970.40ms | 1.041× | 1.39% | PASS |
+| ac_reads | `oltp_read_only` | 88.40ms | 97.62ms | 1.104× | 0.99% | PASS |
+| ac_writes | `oltp_bulk_insert_ac` | 8.73ms | 30.62ms | 3.507× | 7.25% | PASS |
+| ac_writes | `oltp_insert_ac` | 9.74ms | 42.97ms | 4.410× | 3.64% | PASS |
+| ac_writes | `oltp_update_index_ac` | 10.66ms | 48.86ms | 4.582× | 3.35% | PASS |
+| ac_writes | `oltp_update_non_index_ac` | 8.82ms | 33.84ms | 3.836× | 3.91% | PASS |
+| ac_writes | `oltp_delete_insert_ac` | 9.44ms | 44.06ms | 4.669× | 2.54% | PASS |
+| ac_writes | `oltp_write_only_ac` | 9.58ms | 42.38ms | 4.426× | 3.82% | PASS |
+| ac_writes | `types_delete_insert_ac` | 8.48ms | 37.92ms | 4.471× | 8.42% | PASS |
+| ac_writes | `oltp_read_write_ac` | 12.56ms | 47.87ms | 3.812× | 3.85% | PASS |
 
 </details>
 
@@ -259,97 +259,97 @@ The absolute ceiling is 2.5× per ordinary workload and 2.0× for a section aver
 
 | Section | Workload | SQLite median | DoltLite median | Ratio | Paired-ratio MAD | Result |
 |---|---|---:|---:|---:|---:|---|
-| mem_reads | `oltp_point_select` | 33.37ms | 40.38ms | 1.210× | 1.43% | PASS |
-| mem_reads | `oltp_range_select` | 19.51ms | 21.09ms | 1.081× | 1.64% | PASS |
-| mem_reads | `oltp_sum_range` | 18.17ms | 20.75ms | 1.142× | 1.30% | PASS |
-| mem_reads | `oltp_order_range` | 3.56ms | 3.87ms | 1.086× | 0.73% | PASS |
-| mem_reads | `oltp_distinct_range` | 4.61ms | 4.90ms | 1.063× | 1.44% | PASS |
-| mem_reads | `oltp_index_scan` | 4.50ms | 6.01ms | 1.338× | 2.12% | PASS |
-| mem_reads | `select_random_points` | 27.12ms | 31.47ms | 1.161× | 1.31% | PASS |
-| mem_reads | `select_random_ranges` | 7.55ms | 8.86ms | 1.173× | 2.05% | PASS |
-| mem_reads | `covering_index_scan` | 4.20ms | 4.21ms | 1.004× | 2.51% | PASS |
-| mem_reads | `groupby_scan` | 36.91ms | 39.58ms | 1.072× | 0.93% | PASS |
-| mem_reads | `index_join` | 8.07ms | 10.21ms | 1.264× | 1.81% | PASS |
-| mem_reads | `index_join_scan` | 4.05ms | 5.31ms | 1.311× | 1.53% | PASS |
-| mem_reads | `types_table_scan` | 1.06s | 1.23s | 1.158× | 1.05% | PASS |
-| mem_reads | `table_scan` | 1.29s | 1.40s | 1.084× | 1.25% | PASS |
-| mem_reads | `oltp_read_only` | 155.15ms | 170.93ms | 1.102× | 1.38% | PASS |
-| mem_writes | `oltp_bulk_insert` | 244.06ms | 356.38ms | 1.460× | 0.91% | PASS |
-| mem_writes | `oltp_insert` | 19.12ms | 36.92ms | 1.930× | 0.70% | PASS |
-| mem_writes | `oltp_update_index` | 69.85ms | 121.68ms | 1.742× | 1.63% | PASS |
-| mem_writes | `oltp_update_non_index` | 51.19ms | 83.71ms | 1.635× | 1.11% | PASS |
-| mem_writes | `oltp_delete_insert` | 50.18ms | 97.46ms | 1.942× | 1.92% | PASS |
-| mem_writes | `oltp_write_only` | 27.57ms | 60.00ms | 2.177× | 1.55% | PASS |
-| mem_writes | `types_delete_insert` | 34.08ms | 58.30ms | 1.711× | 1.61% | PASS |
-| mem_writes | `oltp_read_write` | 114.40ms | 165.68ms | 1.448× | 1.49% | PASS |
-| file_reads | `oltp_point_select` | 101.43ms | 64.77ms | 0.639× | 1.13% | PASS |
-| file_reads | `oltp_range_select` | 25.32ms | 23.85ms | 0.942× | 1.86% | PASS |
-| file_reads | `oltp_sum_range` | 24.61ms | 23.57ms | 0.958× | 1.49% | PASS |
-| file_reads | `oltp_order_range` | 4.26ms | 4.25ms | 0.998× | 1.76% | PASS |
-| file_reads | `oltp_distinct_range` | 5.45ms | 5.33ms | 0.977× | 1.76% | PASS |
-| file_reads | `oltp_index_scan` | 11.27ms | 8.89ms | 0.789× | 1.22% | PASS |
-| file_reads | `select_random_points` | 36.57ms | 35.41ms | 0.968× | 1.79% | PASS |
-| file_reads | `select_random_ranges` | 14.52ms | 11.67ms | 0.804× | 1.58% | PASS |
-| file_reads | `covering_index_scan` | 11.02ms | 6.87ms | 0.623× | 1.21% | PASS |
-| file_reads | `groupby_scan` | 36.76ms | 39.81ms | 1.083× | 0.88% | PASS |
-| file_reads | `index_join` | 11.89ms | 12.28ms | 1.033× | 1.85% | PASS |
-| file_reads | `index_join_scan` | 4.97ms | 5.79ms | 1.165× | 1.61% | PASS |
-| file_reads | `types_table_scan` | 1.05s | 1.22s | 1.162× | 1.28% | PASS |
-| file_reads | `table_scan` | 1.26s | 1.39s | 1.100× | 4.21% | PASS |
-| file_reads | `oltp_read_only` | 250.73ms | 206.34ms | 0.823× | 1.31% | PASS |
-| file_writes | `oltp_bulk_insert` | 257.83ms | 376.12ms | 1.459× | 0.97% | PASS |
-| file_writes | `oltp_insert` | 25.85ms | 45.80ms | 1.772× | 1.45% | PASS |
-| file_writes | `oltp_update_index` | 93.62ms | 141.01ms | 1.506× | 1.80% | PASS |
-| file_writes | `oltp_update_non_index` | 74.79ms | 103.29ms | 1.381× | 1.48% | PASS |
-| file_writes | `oltp_delete_insert` | 76.22ms | 119.78ms | 1.572× | 1.84% | PASS |
-| file_writes | `oltp_write_only` | 50.13ms | 77.12ms | 1.538× | 1.52% | PASS |
-| file_writes | `types_delete_insert` | 48.91ms | 69.06ms | 1.412× | 2.10% | PASS |
-| file_writes | `oltp_read_write` | 128.75ms | 176.31ms | 1.369× | 1.25% | PASS |
-| ac_reads | `oltp_point_select` | 55.40ms | 64.66ms | 1.167× | 1.15% | PASS |
-| ac_reads | `oltp_range_select` | 21.69ms | 23.95ms | 1.104× | 1.46% | PASS |
-| ac_reads | `oltp_sum_range` | 20.62ms | 23.65ms | 1.147× | 1.57% | PASS |
-| ac_reads | `oltp_order_range` | 3.96ms | 4.29ms | 1.081× | 2.01% | PASS |
-| ac_reads | `oltp_distinct_range` | 5.07ms | 5.38ms | 1.062× | 1.54% | PASS |
-| ac_reads | `oltp_index_scan` | 7.22ms | 8.96ms | 1.242× | 1.15% | PASS |
-| ac_reads | `select_random_points` | 31.51ms | 35.65ms | 1.132× | 1.81% | PASS |
-| ac_reads | `select_random_ranges` | 10.26ms | 11.67ms | 1.138× | 1.01% | PASS |
-| ac_reads | `covering_index_scan` | 6.85ms | 6.99ms | 1.020× | 1.28% | PASS |
-| ac_reads | `groupby_scan` | 36.77ms | 39.99ms | 1.088× | 1.04% | PASS |
-| ac_reads | `index_join` | 9.75ms | 12.51ms | 1.283× | 1.47% | PASS |
-| ac_reads | `index_join_scan` | 4.61ms | 5.84ms | 1.267× | 1.40% | PASS |
-| ac_reads | `types_table_scan` | 1.04s | 1.22s | 1.167× | 0.64% | PASS |
-| ac_reads | `table_scan` | 1.19s | 1.38s | 1.151× | 0.54% | PASS |
-| ac_reads | `oltp_read_only` | 184.30ms | 206.53ms | 1.121× | 1.03% | PASS |
-| ac_writes | `oltp_bulk_insert_ac` | 24.27ms | 81.42ms | 3.355× | 5.65% | PASS |
-| ac_writes | `oltp_insert_ac` | 27.02ms | 102.69ms | 3.801× | 5.93% | PASS |
-| ac_writes | `oltp_update_index_ac` | 27.29ms | 113.38ms | 4.154× | 5.36% | PASS |
-| ac_writes | `oltp_update_non_index_ac` | 24.59ms | 92.33ms | 3.754× | 5.06% | PASS |
-| ac_writes | `oltp_delete_insert_ac` | 25.95ms | 105.57ms | 4.068× | 5.09% | PASS |
-| ac_writes | `oltp_write_only_ac` | 25.55ms | 104.88ms | 4.105× | 6.47% | PASS |
-| ac_writes | `types_delete_insert_ac` | 22.80ms | 94.53ms | 4.146× | 8.20% | PASS |
-| ac_writes | `oltp_read_write_ac` | 31.94ms | 112.39ms | 3.518× | 3.95% | PASS |
+| mem_reads | `oltp_point_select` | 25.56ms | 28.71ms | 1.123× | 1.51% | PASS |
+| mem_reads | `oltp_range_select` | 15.39ms | 16.36ms | 1.063× | 2.07% | PASS |
+| mem_reads | `oltp_sum_range` | 13.55ms | 15.20ms | 1.122× | 1.52% | PASS |
+| mem_reads | `oltp_order_range` | 3.26ms | 3.20ms | 0.981× | 1.56% | PASS |
+| mem_reads | `oltp_distinct_range` | 4.06ms | 4.00ms | 0.984× | 1.01% | PASS |
+| mem_reads | `oltp_index_scan` | 3.82ms | 4.66ms | 1.217× | 1.88% | PASS |
+| mem_reads | `select_random_points` | 21.61ms | 23.16ms | 1.072× | 2.69% | PASS |
+| mem_reads | `select_random_ranges` | 6.04ms | 6.51ms | 1.078× | 1.53% | PASS |
+| mem_reads | `covering_index_scan` | 3.35ms | 3.43ms | 1.025× | 3.09% | PASS |
+| mem_reads | `groupby_scan` | 30.16ms | 30.82ms | 1.022× | 0.91% | PASS |
+| mem_reads | `index_join` | 6.34ms | 7.83ms | 1.234× | 1.89% | PASS |
+| mem_reads | `index_join_scan` | 3.30ms | 4.48ms | 1.356× | 1.44% | PASS |
+| mem_reads | `types_table_scan` | 862.84ms | 976.80ms | 1.132× | 0.39% | PASS |
+| mem_reads | `table_scan` | 975.22ms | 1.05s | 1.081× | 0.32% | PASS |
+| mem_reads | `oltp_read_only` | 121.74ms | 128.97ms | 1.059× | 1.49% | PASS |
+| mem_writes | `oltp_bulk_insert` | 188.75ms | 266.47ms | 1.412× | 0.78% | PASS |
+| mem_writes | `oltp_insert` | 14.95ms | 28.86ms | 1.930× | 0.81% | PASS |
+| mem_writes | `oltp_update_index` | 56.65ms | 99.69ms | 1.760× | 1.55% | PASS |
+| mem_writes | `oltp_update_non_index` | 43.72ms | 69.77ms | 1.596× | 1.91% | PASS |
+| mem_writes | `oltp_delete_insert` | 41.22ms | 79.34ms | 1.925× | 1.80% | PASS |
+| mem_writes | `oltp_write_only` | 22.79ms | 49.73ms | 2.182× | 1.84% | PASS |
+| mem_writes | `types_delete_insert` | 27.73ms | 43.78ms | 1.579× | 1.76% | PASS |
+| mem_writes | `oltp_read_write` | 80.20ms | 117.76ms | 1.468× | 2.80% | PASS |
+| file_reads | `oltp_point_select` | 94.50ms | 51.94ms | 0.550× | 0.87% | PASS |
+| file_reads | `oltp_range_select` | 23.23ms | 18.67ms | 0.804× | 2.27% | PASS |
+| file_reads | `oltp_sum_range` | 21.61ms | 17.67ms | 0.817× | 1.22% | PASS |
+| file_reads | `oltp_order_range` | 4.12ms | 3.51ms | 0.852× | 0.87% | PASS |
+| file_reads | `oltp_distinct_range` | 4.92ms | 4.33ms | 0.881× | 1.24% | PASS |
+| file_reads | `oltp_index_scan` | 11.01ms | 7.28ms | 0.661× | 0.68% | PASS |
+| file_reads | `select_random_points` | 28.30ms | 25.50ms | 0.901× | 1.60% | PASS |
+| file_reads | `select_random_ranges` | 13.00ms | 8.88ms | 0.683× | 0.64% | PASS |
+| file_reads | `covering_index_scan` | 10.67ms | 5.97ms | 0.560× | 0.94% | PASS |
+| file_reads | `groupby_scan` | 31.11ms | 31.74ms | 1.020× | 0.76% | PASS |
+| file_reads | `index_join` | 10.33ms | 9.76ms | 0.945× | 0.98% | PASS |
+| file_reads | `index_join_scan` | 4.24ms | 4.92ms | 1.161× | 1.36% | PASS |
+| file_reads | `types_table_scan` | 871.74ms | 982.46ms | 1.127× | 0.46% | PASS |
+| file_reads | `table_scan` | 983.96ms | 1.05s | 1.070× | 0.66% | PASS |
+| file_reads | `oltp_read_only` | 219.24ms | 162.03ms | 0.739× | 0.90% | PASS |
+| file_writes | `oltp_bulk_insert` | 231.01ms | 320.39ms | 1.387× | 3.81% | PASS |
+| file_writes | `oltp_insert` | 28.59ms | 45.60ms | 1.595× | 18.39% | PASS |
+| file_writes | `oltp_update_index` | 154.08ms | 165.92ms | 1.077× | 3.86% | PASS |
+| file_writes | `oltp_update_non_index` | 130.97ms | 119.24ms | 0.910× | 0.84% | PASS |
+| file_writes | `oltp_delete_insert` | 131.04ms | 133.55ms | 1.019× | 2.52% | PASS |
+| file_writes | `oltp_write_only` | 91.18ms | 98.74ms | 1.083× | 1.62% | PASS |
+| file_writes | `types_delete_insert` | 80.42ms | 82.31ms | 1.024× | 4.34% | PASS |
+| file_writes | `oltp_read_write` | 144.92ms | 169.09ms | 1.167× | 2.90% | PASS |
+| ac_reads | `oltp_point_select` | 46.83ms | 51.91ms | 1.108× | 0.75% | PASS |
+| ac_reads | `oltp_range_select` | 18.08ms | 18.72ms | 1.035× | 1.14% | PASS |
+| ac_reads | `oltp_sum_range` | 16.04ms | 17.58ms | 1.096× | 0.71% | PASS |
+| ac_reads | `oltp_order_range` | 3.63ms | 3.50ms | 0.961× | 1.04% | PASS |
+| ac_reads | `oltp_distinct_range` | 4.43ms | 4.31ms | 0.974× | 0.86% | PASS |
+| ac_reads | `oltp_index_scan` | 6.43ms | 7.30ms | 1.135× | 1.10% | PASS |
+| ac_reads | `select_random_points` | 24.58ms | 25.83ms | 1.051× | 2.93% | PASS |
+| ac_reads | `select_random_ranges` | 8.45ms | 8.93ms | 1.058× | 1.25% | PASS |
+| ac_reads | `covering_index_scan` | 6.00ms | 6.01ms | 1.001× | 0.92% | PASS |
+| ac_reads | `groupby_scan` | 30.62ms | 31.76ms | 1.037× | 0.75% | PASS |
+| ac_reads | `index_join` | 7.90ms | 9.78ms | 1.239× | 0.62% | PASS |
+| ac_reads | `index_join_scan` | 3.73ms | 4.93ms | 1.321× | 1.22% | PASS |
+| ac_reads | `types_table_scan` | 871.89ms | 983.09ms | 1.128× | 0.71% | PASS |
+| ac_reads | `table_scan` | 979.52ms | 1.05s | 1.073× | 0.52% | PASS |
+| ac_reads | `oltp_read_only` | 151.50ms | 161.84ms | 1.068× | 0.83% | PASS |
+| ac_writes | `oltp_bulk_insert_ac` | 19.55ms | 51.73ms | 2.646× | 7.66% | PASS |
+| ac_writes | `oltp_insert_ac` | 23.14ms | 73.21ms | 3.164× | 10.58% | PASS |
+| ac_writes | `oltp_update_index_ac` | 25.25ms | 79.20ms | 3.137× | 3.85% | PASS |
+| ac_writes | `oltp_update_non_index_ac` | 19.36ms | 64.33ms | 3.324× | 6.22% | PASS |
+| ac_writes | `oltp_delete_insert_ac` | 22.28ms | 73.36ms | 3.292× | 9.24% | PASS |
+| ac_writes | `oltp_write_only_ac` | 22.68ms | 75.45ms | 3.326× | 8.59% | PASS |
+| ac_writes | `types_delete_insert_ac` | 24.02ms | 63.13ms | 2.628× | 10.18% | PASS |
+| ac_writes | `oltp_read_write_ac` | 26.43ms | 82.50ms | 3.121× | 10.21% | PASS |
 
 </details>
 
 ## Version-control latency
 
-Wall time: 2m 25s. Samples per benchmark: 101.
+Wall time: 1m 45s. Samples per benchmark: 101.
 
 | Benchmark | Median | Ceiling | Ceiling used | MAD | Result |
 |---|---:|---:|---:|---:|---|
-| `status_clean_many_tables` | 89.59ms | 200.00ms | 44.8% | 0.16% | PASS |
-| `status_dirty_many_tables` | 92.95ms | 200.00ms | 46.5% | 0.19% | PASS |
-| `diff_regular_working_one_table` | 85.42ms | 150.00ms | 56.9% | 0.16% | PASS |
-| `diff_regular_working_many_tables` | 97.96ms | 200.00ms | 49.0% | 0.17% | PASS |
-| `diff_stat_working_many_tables` | 98.11ms | 200.00ms | 49.1% | 0.12% | PASS |
-| `diff_schema_working_many_tables` | 98.53ms | 200.00ms | 49.3% | 0.13% | PASS |
-| `branch_list_many_branches` | 23.44ms | 100.00ms | 23.4% | 0.51% | PASS |
-| `branch_create_delete` | 25.34ms | 100.00ms | 25.3% | 0.51% | PASS |
-| `checkout_branch_clean` | 57.33ms | 200.00ms | 28.7% | 0.27% | PASS |
-| `merge_data_no_conflicts` | 29.91ms | 150.00ms | 19.9% | 0.60% | PASS |
-| `merge_schema_no_conflicts` | 22.17ms | 100.00ms | 22.2% | 0.80% | PASS |
-| `merge_data_conflicts` | 128.67ms | 250.00ms | 51.5% | 0.14% | PASS |
-| `merge_data_conflicts_with_resolve` | 128.56ms | 250.00ms | 51.4% | 0.11% | PASS |
+| `status_clean_many_tables` | 59.80ms | 200.00ms | 29.9% | 0.72% | PASS |
+| `status_dirty_many_tables` | 63.33ms | 200.00ms | 31.7% | 1.13% | PASS |
+| `diff_regular_working_one_table` | 57.10ms | 150.00ms | 38.1% | 1.05% | PASS |
+| `diff_regular_working_many_tables` | 67.88ms | 200.00ms | 33.9% | 0.64% | PASS |
+| `diff_stat_working_many_tables` | 68.04ms | 200.00ms | 34.0% | 0.58% | PASS |
+| `diff_schema_working_many_tables` | 68.26ms | 200.00ms | 34.1% | 0.51% | PASS |
+| `branch_list_many_branches` | 17.91ms | 100.00ms | 17.9% | 1.31% | PASS |
+| `branch_create_delete` | 19.74ms | 100.00ms | 19.7% | 1.37% | PASS |
+| `checkout_branch_clean` | 44.13ms | 200.00ms | 22.1% | 1.01% | PASS |
+| `merge_data_no_conflicts` | 22.65ms | 150.00ms | 15.1% | 1.17% | PASS |
+| `merge_schema_no_conflicts` | 17.37ms | 100.00ms | 17.4% | 1.28% | PASS |
+| `merge_data_conflicts` | 73.96ms | 250.00ms | 29.6% | 0.37% | PASS |
+| `merge_data_conflicts_with_resolve` | 74.31ms | 250.00ms | 29.7% | 0.75% | PASS |
 
 Version-control ceiling result: **PASS**.
 
